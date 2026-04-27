@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+python-dotenv
+fastapi uvicorn python-dotenv pillow
+llamaparse anthropic openai
+llama-index-core chromadb
+llama-index-vector-stores-chroma
+cohere pydantic>=2 jinja2
+puppeteer-py aiofiles redis 
