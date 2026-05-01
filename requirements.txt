@@ -1,11 +1,9 @@
 fastapi
-uvicorn[standard]
-pydantic
-pydantic-settings
+uvicorn
 python-dotenv
-fastapi uvicorn python-dotenv pillow
-llamaparse anthropic openai
-llama-index-core chromadb
+pillow
+llama-index
+chromadb
+cohere
+redis
 llama-index-vector-stores-chroma
-cohere pydantic>=2 jinja2
-puppeteer-py aiofiles redis 

@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     app_port: int = 8000
     anthropic_api_key: str | None = None
     cohere_api_key: str | None = None
+    redis_url: str = "redis://localhost:6379/0"
 
     model_config = SettingsConfigDict(
         env_file=".env",

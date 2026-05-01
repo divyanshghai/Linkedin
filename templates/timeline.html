@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="{{ tailwind_cdn }}"></script>
+  <title>{{ content.title }}</title>
+</head>
+<body class="bg-white text-slate-900">
+  <main class="max-w-4xl mx-auto p-10">
+    <h1 class="text-5xl font-bold">{{ content.title }}</h1>
+    <p class="mt-2 text-xl text-slate-600">{{ content.subtitle }}</p>
+    <section class="mt-10 relative border-l-4 border-sky-300 pl-6 space-y-6">
+      {% for section in content.sections %}
+      <article class="relative">
+        <span class="absolute -left-9 top-1 block h-4 w-4 rounded-full bg-sky-500"></span>
+        <h2 class="text-2xl font-semibold">{{ section.heading }}</h2>
+        <p class="mt-2 text-slate-700 whitespace-pre-line">{{ section.body }}</p>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>
