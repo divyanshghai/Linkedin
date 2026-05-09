@@ -1,1 +1,1 @@
-"""Pipeline layer package."""
+"""Application layers package."""

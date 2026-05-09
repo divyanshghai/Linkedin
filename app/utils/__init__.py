@@ -1,1 +1,1 @@
-"""Shared utility helpers."""
+"""Utility helpers package."""

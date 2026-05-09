@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1080, initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      * { box-sizing: border-box; }
+      body { margin: 0; width: 1080px; height: 1350px; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; }
+      .canvas { width: 1080px; height: 1350px; overflow: hidden; position: relative; background: {{ bg }}; color: {{ text }}; }
+      .grain { position: absolute; inset: 0; opacity: .09; background-image: radial-gradient({{ accent }} 1px, transparent 1px); background-size: 22px 22px; }
+      .section { border: 1px solid rgba(255,255,255,.15); background: rgba(255,255,255,.075); backdrop-filter: blur(8px); }
+    </style>
+  </head>
+  <body>
+    <main class="canvas px-[72px] py-[58px]">
+      <div class="grain"></div>
+      <div class="relative z-10 h-full flex flex-col">
+        <header class="mb-8">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="w-16 h-16 rounded-full flex items-center justify-center text-3xl font-black" style="background: {{ accent }}; color: {{ bg }}">AI</div>
+            <div class="uppercase tracking-[.18em] text-[24px] font-bold" style="color: {{ accent }}">Infographic Intelligence</div>
+          </div>
+          <h1 class="text-[72px] leading-[.95] font-black max-w-[900px]">{{ content.title }}</h1>
+          <p class="mt-5 text-[31px] leading-tight max-w-[850px] opacity-85">{{ content.subtitle }}</p>
+        </header>
+
+        <section class="rounded-[8px] p-7 mb-7" style="background: {{ accent }}; color: {{ bg }}">
+          <div class="text-[25px] uppercase font-black tracking-[.12em] opacity-75">Hook</div>
+          <p class="text-[38px] leading-tight font-extrabold mt-2">{{ content.hook }}</p>
+        </section>
+
+        <div class="grid grid-cols-2 gap-5 grow">
+          {% for section in content.sections[:6] %}
+          <article class="section rounded-[8px] p-6 flex flex-col min-h-[180px]">
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-[19px] uppercase font-black tracking-[.12em]" style="color: {{ accent }}">{{ section.eyebrow }}</span>
+              <span class="text-[18px] px-3 py-1 rounded-full border border-white/20">{{ section.visual_cue }}</span>
+            </div>
+            <h2 class="text-[34px] leading-none font-black mb-3">{{ section.heading }}</h2>
+            <p class="text-[24px] leading-snug opacity-90">{{ section.body }}</p>
+            <ul class="mt-4 space-y-2 text-[21px] leading-snug opacity-80">
+              {% for bullet in section.bullets[:2] %}
+              <li class="flex gap-3"><span style="color: {{ accent }}">●</span><span>{{ bullet }}</span></li>
+              {% endfor %}
+            </ul>
+          </article>
+          {% endfor %}
+        </div>
+
+        <footer class="mt-7 flex items-center justify-between border-t border-white/15 pt-5">
+          <p class="text-[29px] leading-tight font-extrabold max-w-[770px]">{{ content.cta }}</p>
+          <div class="w-28 h-28 rounded-[8px] flex items-center justify-center text-[48px] font-black" style="background: {{ accent }}; color: {{ bg }}">↗</div>
+        </footer>
+      </div>
+    </main>
+  </body>
+</html>
